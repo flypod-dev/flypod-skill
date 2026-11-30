@@ -3,6 +3,9 @@
 Agent-skill **packaging** for [flypod](https://flypod.dev): teach a coding
 agent to turn a folder into a live share link.
 
+flypod hosts a folder or an HTML file instantly from the CLI, free and with no
+signup: `npx flypod ./dist` prints the link, usually in about a second.
+
 This repository contains the agent-skill packaging for **flypod**, a hosted
 service at [flypod.dev](https://flypod.dev). The files here are instructions that
 teach coding agents how to use the public `flypod` CLI on npm. flypod itself is a
