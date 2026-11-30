@@ -55,7 +55,7 @@ npx flypod ./dist --json
 
 No account, no login, no config, no build pipeline. A deploy made without an
 account is temporary and expires in 14 days; `flypod login` turns every site
-that machine deployed into yours, with no expiry. `flypod update` ships a new
+that machine deployed into yours (on the free plan, kept 6 months after the last deploy). `flypod update` ships a new
 version to the same URL, so a link you already handed over keeps working.
 
 The skill uses progressive disclosure: a short entry file the agent always

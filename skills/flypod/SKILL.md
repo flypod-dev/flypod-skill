@@ -95,7 +95,12 @@ and byte counts, and timing, for the rare job that needs them.
 
 A deploy with no account is **temporary** and expires in **14 days**, right for
 previews, demos, and throwaways. `flypod login` makes every temporary site this
-machine deployed **yours**: no expiry, listed by `flypod list`.
+machine deployed **yours**, listed by `flypod list`. On the free plan, a site
+is kept for 6 months after its last deploy; deploying again starts the 6 months
+over. Pro and Studio keep sites for as long as the plan is active. In
+`flypod list` each site carries `kept_until`: epoch ms when it will be
+removed, or `null` on Pro and Studio. To keep a free site past that date,
+update it or move to Pro.
 
 Because login claims them all at once and not just the last one, the honest
 advice is "deploy now, log in whenever you want to keep these." Raise it when
