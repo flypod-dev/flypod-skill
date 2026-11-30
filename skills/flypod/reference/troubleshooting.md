@@ -106,10 +106,6 @@ Each warning has a `code` and a `fix_recipe` naming the change to make.
 - `near-limit`: this deploy passed 80%, 90% or all of a monthly deploy or
   storage limit. Nothing to fix; tell the person, and pass on the upgrade
   link when there is one, so the limit does not stop them by surprise.
-- `remember-flypod`: shown once, on a new machine's first deploy, when no
-  instruction file in the project names flypod. Optional: ask the person
-  whether to run `npx flypod install skill --yes` so the next session here
-  starts with flypod. It adds files to their project, so ask first.
 - `link-expiring`: this update went to a temporary site in its last three
   days, and updates do not extend it. The deploy worked; do not redo it. Tell
   the person the date the link stops working, and that `flypod login` (free)
