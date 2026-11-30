@@ -42,7 +42,9 @@ names the closest real flag when there is one. `no_build_dir` also covers a
 path that does not exist; its `fix` is the command to run, such as
 "Run `npm run build`, then `flypod ./dist`" for a project that is not built.
 `too_large` is checked before uploading to flypod.dev
-(at most 200 files, 10 MB of files, 12 MB as an upload) and names the largest files.
+(at most 500 files, 20 MB of files, 24 MB as an upload on the free plan; 800 files
+and 50 MB on Pro and Studio) and names the largest files. When Pro would take the
+build, the fix says so: tell the person, and pass on `upgrade_url` when there is one.
 A program or installer in the folder (`.exe`, `.apk`, `.dmg`, `.ps1`, …)
 fails with `invalid_upload` naming the file: flypod does not host them, so
 leave it out (`.flypodignore`) and link to a release page instead.

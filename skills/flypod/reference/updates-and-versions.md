@@ -82,7 +82,8 @@ limit (`upgrade_plan` says which), they pay on that page themselves (about 30
 seconds), and then you run the same command again. Never try to pay for them.
 
 flypod Pro is $5 a month (or $50 a year): custom domains, password-protected
-sites, 2 GB of storage, 1,000 deploys a month and 60 updates per site an hour.
+sites, 2 GB of storage, 1,000 deploys a month, 50 MB and 800 files per deploy, and
+60 updates per site an hour.
 flypod Studio is $12 a month (or $120 a year): everything in Pro with 25 GB of
 storage, 5,000 deploys a month and 120 updates per site an hour, for people
 shipping many sites; on Pro the link is a page where the person confirms paying
