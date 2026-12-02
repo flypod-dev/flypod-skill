@@ -5,6 +5,18 @@ here, `plugin.json`, `.claude-plugin/plugin.json`, `gemini-extension.json`, and
 the git tag must always match — version drift is a known reviewer complaint
 across plugin directories.
 
+## 0.3.5
+
+- Signed-in sites: the free plan keeps a site 6 months after its last
+  deploy (Pro and Studio while the plan is active); `flypod list` shows
+  `kept_until`. Replaces "no expiry".
+- Per-deploy limits: 800 files and 30 MB on the free plan, 50 MB on Pro and
+  Studio; why the chat connector's 200 files and 4 MB differ.
+- Versions kept per plan, flypod Studio, and an upgrade link that names the
+  plan that raises the limit.
+- Removed the suggestion to install the skill into a project, and the
+  feedback `curl` (the skill sends nothing beyond the deploy itself).
+
 ## 0.3.4
 
 - `LICENSE` is the plain MIT text, so GitHub and directory checks detect it;
