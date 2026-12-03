@@ -45,6 +45,26 @@ flypod update --site <site_id> --token <manage_token> ./dist
 remembers: the one case that needs the plaintext. Treat it like a password: it
 authorizes updates, rollbacks, and claims, and it cannot be rotated.
 
+## Getting a site's files back
+
+The folder a site was deployed from is gone, or the user wants to edit a site
+an agent made somewhere else? `flypod pull` downloads the files exactly as
+deployed and links the folder, so plain `flypod` in it updates the same site:
+
+```sh
+flypod pull <site_id> --json          # into ./<site name>, linked to the site
+flypod pull <site_id> ./dir --json    # into ./dir
+flypod pull --json                    # in a linked folder: catch up with the live site
+flypod pull <site_id> --version <id>  # an earlier version
+```
+
+`<site_id>` can also be the site's URL; `flypod list --json` shows the user's
+sites. Only sites the user owns (or holds a manage token for) can be pulled.
+It never overwrites a file that differs on disk: it fails with
+`would_overwrite`, lists them in `paths` and writes nothing. Ask the user
+before rerunning with `--force`, which replaces those files with the site's.
+Nothing is ever deleted.
+
 ## Versions are content-addressed
 
 A version id is a hash of the files, so deploying byte-identical content again

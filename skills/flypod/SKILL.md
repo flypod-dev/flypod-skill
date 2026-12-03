@@ -215,7 +215,7 @@ Open these when the task calls for them.
 
 | File | Read it when |
 | --- | --- |
-| `reference/updates-and-versions.md` | shipping a change without forking the site, or listing and rolling back versions |
+| `reference/updates-and-versions.md` | shipping a change without forking the site, listing and rolling back versions, or getting a site's files back onto disk |
 | `reference/publishing-markdown.md` | publishing Markdown: a report, research notes, a changelog, docs |
 | `reference/comments.md` | collecting feedback on a preview, or reading reviewer comments back |
 | `reference/troubleshooting.md` | a deploy failed or the site looks wrong, or you need exit codes, CI setup, env vars |

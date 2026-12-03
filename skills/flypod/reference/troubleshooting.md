@@ -68,7 +68,9 @@ user wants.
 Rarer ones: `unknown_command` (a verb that does not exist: `flypod verisons`
 fails this way with `"fix": "flypod versions"` instead of deploying a folder
 called `verisons`; or a `flypod comments` verb that does not exist),
-`no_such_version` (nothing to roll back to), `no_token` (`flypod token` on a
+`no_such_version` (nothing to roll back to), `would_overwrite` (`flypod pull`
+found files on disk that differ from the site's; nothing was written, `paths`
+lists them, `--force` replaces them; exit 1), `no_token` (`flypod token` on a
 site this machine holds no manage token for), `already_claimed`, `not_found`,
 `bad_request` (any other 4xx), `unexpected`, and from the login flow
 `login_denied` (exit 3), `login_expired` (exit 1, start again) and
