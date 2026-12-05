@@ -102,8 +102,8 @@ limit (`upgrade_plan` says which), they pay on that page themselves (about 30
 seconds), and then you run the same command again. Never try to pay for them.
 
 flypod Pro is $5 a month (or $50 a year): custom domains, password-protected
-sites, 2 GB of storage, 1,000 deploys a month, 50 MB and 800 files per deploy, and
-60 updates per site an hour.
+sites, 2 GB of storage, 1,000 deploys a month, 50 MB and 800 files per deploy,
+60 updates per site an hour, and 25,000 requests per site a day.
 flypod Studio is $12 a month (or $120 a year): everything in Pro with 25 GB of
 storage, 5,000 deploys a month and 120 updates per site an hour, for people
 shipping many sites; on Pro the link is a page where the person confirms paying
@@ -113,22 +113,48 @@ it charges nothing by itself.
 
 ## Private sites and custom domains (Pro)
 
-If the human wants the site private, deploy with `--password`: the receipt's
-`protection` has `password`, `share_url` (opens it without typing) and
-`curl`. Give the human the share link (or the password), and check the deploy
-with the curl line (`curl -u ':PASSWORD' URL`). `flypod password --json` shows
-it again; `--new` changes it, `--off` makes the site public.
+Password protection and custom domains need flypod Pro. The whole path, in
+order (add `--site <site_id>` to every site command when you are not in the
+site's folder; `flypod list --json` shows the ids):
 
-For their own domain: `flypod domain www.example.com --json`. Relay `say` to the
-human as it is (it names their DNS provider, the one record to add, and the
-page to add it on), then run `flypod domain --json` every `check_after_seconds`
-until `status` is `active`; `url` is then live. If `problem` is set, its
-`fix` is exactly what to change. Prefer `www.` over a bare domain; a 400
-with `suggestion` means the provider cannot point the bare one, so run the
-command again with `suggestion` (after asking the human).
+1. **Sign in first**, so the site is on the account that pays:
+   `flypod login --json`. Without a terminal it exits at once with
+   `interactive_login_required`: give the human `verification_uri_complete`
+   and `user_code`; your next flypod command finishes the sign-in once they
+   confirm. Paying while signed out puts Pro on whatever account they sign in
+   to in the browser, not on this machine's sites.
+2. **Pay:** `flypod upgrade --json` returns `url`. Show it to the human; they
+   pay on that page themselves (about 30 seconds). Never try to pay for them.
+3. **Wait for it:** `flypod upgrade --wait --json` (the command in
+   `next.wait`) waits up to 25 seconds and returns `{"ok":true,"plan":"pro"}`
+   once the payment has landed, or `payment_pending` (exit 4): run it again
+   after the human says they have paid. `already_pro: true` from
+   `flypod upgrade` also means Pro is on: do not ask them to pay again. Its
+   `studio` field is a bigger plan; offer it only when a limit says so.
+4. **Domain:** `flypod domain www.example.com --json`. Relay `say` to the
+   human as it is (it names their DNS provider, the one record to add, and the
+   page to add it on). Check with the command in `poll.command` every
+   `check_after_seconds` until `status` is `active`; `url` is then live.
+   `pending_certificate` means the DNS is right and HTTPS is on its way. If
+   `problem` is set, its `fix` is exactly what to change (`no_zone`: the
+   name looks mistyped or unregistered). DNS can take up to an hour: after a
+   few minutes, tell the human it is waiting on DNS and stop polling; the same
+   command checks it later. Prefer `www.` over a bare domain; a 400 with
+   `suggestion` means the provider cannot point the bare one, so run the
+   command again with `suggestion` (after asking the human). `moved_from`
+   means the domain was taken off another of the account's sites.
+5. **Password:** deploy with `--password`, or run `flypod password --json`
+   (with no flags it protects the site if it is public). The answer has
+   `password`, `share_url` (opens it without typing) and `curl`, all built
+   on the live custom domain when the site has one. Give the human the share
+   link (or the password), and check with the `curl` line as printed.
+   `--new` changes the password, `--set <pw>` picks one, `--off` makes the
+   site public.
 
-Either one without Pro fails with `pro_required`: show the human
-`upgrade_url`, and once they say they have paid, run the same command again.
+To see the state without changing anything: `flypod list --json` has the
+account's `plan` and each site's `protected` and `domains`, and
+`flypod versions --json` has them for one site. A command that needs Pro
+without it fails with `pro_required` and `upgrade_url`: go back to step 1 or 2.
 
 ## Typical loop
 
