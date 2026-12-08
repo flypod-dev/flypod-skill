@@ -5,6 +5,19 @@ here, `plugin.json`, `.claude-plugin/plugin.json`, `gemini-extension.json`, and
 the git tag must always match — version drift is a known reviewer complaint
 across plugin directories.
 
+## 0.3.6
+
+- Keep link: a temporary site deployed by an agent outside CI comes with
+  `keep_url`. Show it to the user in the conversation so they can keep the
+  site on their account; it works once, for 24 hours, and never goes into a
+  file, commit, pull request, issue or log.
+- `flypod pull`: get a site's files back onto disk, linked to the site, and
+  the `would_overwrite` error.
+- The path to Pro, a custom domain and a password, in order: sign in first,
+  pay, `flypod upgrade --wait`, then the domain and the password. Adds the
+  `payment_pending` error.
+- Pro's limits include 25,000 requests per site a day.
+
 ## 0.3.5
 
 - Signed-in sites: the free plan keeps a site 6 months after its last
