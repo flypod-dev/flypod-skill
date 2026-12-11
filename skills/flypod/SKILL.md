@@ -80,13 +80,6 @@ is the normal path rather than a fallback. To install once: `npm install -g flyp
   commands carry `--site <id>` and the receipt also has a `manage_token`:
   that is the only copy, so pass it as `--token` on later commands and keep it
   out of chat, commits, logs, and PR descriptions.
-- `keep_url`: present when you deployed a temporary site outside CI. Show it
-  to the user now, in the conversation: they open it, sign in, and the site is
-  kept on their account. It matters most when this machine will not be here
-  next time (a cloud agent's VM), because only the machine that made a
-  temporary site can change it. It works once, for 24 hours, for whoever
-  opens it first, and each deploy replaces it: never write it into a file,
-  commit, pull request, issue or log.
 - `skipped`: present only when flypod left something out: `.env`,
   `.env.*`, `.git`, `node_modules` and OS litter never upload, nor does
   anything matched by a `.flypodignore` in the folder. Each entry has a

@@ -5,12 +5,15 @@ here, `plugin.json`, `.claude-plugin/plugin.json`, `gemini-extension.json`, and
 the git tag must always match — version drift is a known reviewer complaint
 across plugin directories.
 
+## 0.3.7
+
+- The `keep_url` paragraph is out of the skill. The directory's automatic
+  review refused 0.3.6 for it ("needs a person's approval"), and the CLI's
+  `--json` receipt already explains the field in `keep_url_note`.
+
 ## 0.3.6
 
-- Keep link: a temporary site deployed by an agent outside CI comes with
-  `keep_url`. Show it to the user in the conversation so they can keep the
-  site on their account; it works once, for 24 hours, and never goes into a
-  file, commit, pull request, issue or log.
+- A paragraph on the receipt's `keep_url` field (removed in 0.3.7).
 - `flypod pull`: get a site's files back onto disk, linked to the site, and
   the `would_overwrite` error.
 - The path to Pro, a custom domain and a password, in order: sign in first,
