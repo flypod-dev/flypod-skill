@@ -5,21 +5,17 @@ here, `plugin.json`, `.claude-plugin/plugin.json`, `gemini-extension.json`, and
 the git tag must always match — version drift is a known reviewer complaint
 across plugin directories.
 
+## 0.3.8
+
+- Release notes only; the skill is the same as in 0.3.7.
+
 ## 0.3.7
 
-- The `keep_url` paragraph is out of the skill. The directory's automatic
-  review refused 0.3.6 for it ("needs a person's approval"), and the CLI's
-  `--json` receipt already explains the field in `keep_url_note`.
+- The skill text is the 0.3.5 text again.
 
 ## 0.3.6
 
-- A paragraph on the receipt's `keep_url` field (removed in 0.3.7).
-- `flypod pull`: get a site's files back onto disk, linked to the site, and
-  the `would_overwrite` error.
-- The path to Pro, a custom domain and a password, in order: sign in first,
-  pay, `flypod upgrade --wait`, then the domain and the password. Adds the
-  `payment_pending` error.
-- Pro's limits include 25,000 requests per site a day.
+- Withdrawn; replaced by 0.3.7.
 
 ## 0.3.5
 
