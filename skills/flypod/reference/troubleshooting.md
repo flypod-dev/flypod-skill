@@ -55,7 +55,10 @@ The flypod connector in a chat app (`deploy_site`) takes 200 files and 4 MB, bec
 the model writes every byte into the call. Those are not flypod's limits: with a terminal,
 a built folder bigger than that goes through this CLI.
 
-`no_site` carries a `reason`: `never_linked` (run `flypod` to make the site),
+`no_site` carries a `reason`: `never_linked` (run `flypod` to make the site; on a
+machine that has never deployed, such as a cloud agent's fresh VM, the site an earlier
+session made cannot be changed from here without its owner's sign-in, so publish now with
+`flypod` and give your person the new link),
 `expired` (the temporary site ran out: run `flypod` for a new one, then
 `flypod login --json` to keep it), `gone` (the site no longer exists: run `flypod`), or
 `other_folder` (a folder above or below this one is linked: the `fix` gives the
@@ -127,8 +130,10 @@ client-side routing works without configuration.
 
 ## Blank page, broken assets
 
-Almost always absolute paths that assume a domain root, or a build configured
-for a subpath. Rebuild with relative asset paths, then `flypod update`.
+Almost always a build configured for a subpath (Vite `base: "/my-repo/"`, a
+`homepage` in `package.json`, Next's `basePath`). Each site is served at the
+root of its own host, so set the base back to `/`, rebuild, then
+`flypod update`. Root paths like `/assets/app.js` are fine as they are.
 
 ## Agents and CI
 
@@ -152,6 +157,16 @@ it would otherwise outlive.
 `FLYPOD_TOKEN` wins over a saved `flypod login` session; `--token` and a site's own
 stored manage token win over both. `FLYPOD_API_KEY` is read only as a last-resort
 fallback for older setups.
+
+## Codex's sandbox has no network
+
+Codex runs commands in a sandbox whose network is often off (the command then
+sees `CODEX_SANDBOX_NETWORK_DISABLED=1`), so a deploy from it fails before it
+starts: `npx flypod` stops at npm with
+`EAI_AGAIN registry.npmjs.org`, and an installed flypod answers `network`.
+Nothing is wrong with the connection or the site. Run the same command again as
+an escalated command, so the person can approve network access for it; leave the
+sandbox settings to them.
 
 ## Getting the full command surface
 

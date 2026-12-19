@@ -189,8 +189,9 @@ Splitting them is deliberate: deploys take no account, so anything anyone
 uploads can only affect the reputation of a domain flypod does not depend on.
 Claiming a site does not move it: the URL you were given is the URL you keep.
 
-A site id is 16 hex characters and flypod picks it; there are no custom or
-chosen subdomain names, and no custom domains. Site URLs handed out before
+A site id is 16 hex characters and flypod picks it; there are no chosen
+subdomain names. A site can also answer on the person's own domain with flypod
+Pro (`flypod domain <name>`, in `reference/updates-and-versions.md`). Site URLs handed out before
 2026-09-14 used `<site_id>.flypod.dev`; those redirect to the same id on
 `flypod.page` until 2026-12-13.
 
@@ -200,6 +201,11 @@ Static files: HTML, CSS, browser JavaScript, assets, Markdown. An app that needs
 a server at request time (API routes, server-side rendering, a database call)
 belongs somewhere else, and saying so beats shipping a build that breaks on
 arrival. Most frameworks have a static export that deploys fine.
+
+Each site is served at the root of its own host, so a build's root paths
+(`/assets/index.js`, Vite's and most frameworks' default) work as they are:
+deploy the build folder unchanged, with no rewriting to relative paths and no
+`--base` flag.
 
 Paths resolve the way a static export expects: `/about` serves
 `about.html`, `/blog/` serves `blog/index.html`, `/blog` redirects there,
