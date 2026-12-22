@@ -64,7 +64,11 @@ session made cannot be changed from here without its owner's sign-in, so publish
 `other_folder` (a folder above or below this one is linked: the `fix` gives the
 `--site <id>` command). `unauthorized` on a version verb says what to do with the
 credential this machine holds; when the site was kept by the account you are
-signed in to, flypod retries as that account by itself. Plain `flypod` in a
+signed in to, flypod retries as that account by itself. When the user kept the
+site and this machine is not signed in, the failure carries
+`verification_uri_complete` and `user_code`: show the user that link, and once
+they have approved it run the same command again. Do not run `flypod login` as
+well. Plain `flypod` in a
 folder that already has a site is an update, so it fails the same ways; its
 `fix` then also names `flypod --new`, for when a separate site is what the
 user wants.
