@@ -81,9 +81,18 @@ is the normal path rather than a fallback. To install once: `npm install -g flyp
   that is the only copy, so pass it as `--token` on later commands and keep it
   out of chat, commits, logs, and PR descriptions.
 - `skipped`: present only when flypod left something out: `.env`,
-  `.env.*`, `.git`, `node_modules` and OS litter never upload, nor does
-  anything matched by a `.flypodignore` in the folder. Each entry has a
-  `path` and a `reason`. If the site needs a file listed here, tell the user.
+  `.env.*`, private keys and credential files, `.git`, `node_modules`, OS
+  litter, links that lead outside the folder, and anything matched by a
+  `.flypodignore` in the folder. Each entry has a `path` and a `reason`.
+  If the site needs a file listed here, tell the user.
+- an `outside-links-left-out` entry in `warnings`: the home page or most of
+  the files are links that lead outside the folder, so the site is incomplete.
+  Check where they lead with the user before following the fix. When an update
+  would take files off the live site this way it stops with `invalid_upload`
+  and lists them in `paths`.
+- a `secret-file-uploaded` entry in `warnings`: a `!` line in
+  `.flypodignore` published a file that usually holds secrets. Tell the user
+  at once.
 
 The receipt carries no credentials otherwise; the CLI has saved what it needs,
 keyed by the folder you deployed from. `--json --verbose` adds tokens, file

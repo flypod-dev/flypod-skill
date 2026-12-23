@@ -26,7 +26,8 @@ step when there is one; `status` is the HTTP status when a server answered. Code
 `pro_required` means the feature (`--password`, `flypod domain`) needs flypod Pro:
 show the human `upgrade_url`, run `flypod upgrade --wait --json` until it says
 the plan is on, then run the same command again. Not signed in: `flypod login` first.
-`domain_taken`: the domain is connected to another flypod site; tell the human.
+`domain_taken`: the domain is connected to another flypod account. `fix` names the DNS
+record that proves it is theirs: show it to the human, then run the command again.
 
 `rate_limited` means wait a minute and retry. `quota_exceeded` is different: a
 monthly free-plan limit is spent, and the same command fails until `resets_at`.
