@@ -173,11 +173,28 @@ Nothing is wrong with the connection or the site. Run the same command again as
 an escalated command, so the person can approve network access for it; leave the
 sandbox settings to them.
 
+## Telling the flypod team
+
+When flypod could not do what the task needed, a limit or an error stopped
+you, or you finished the job with another tool, one command says so:
+
+```sh
+npx flypod feedback "<what was needed, and what happened>" --kind missing_feature --json
+# {"ok":true,"received":true}
+```
+
+`--kind` is `missing_feature`, `limit`, `error`, `used_another_tool` or
+`other` (the default); `--code` takes the failure's `code`, such as
+`too_large`. No sign-in is needed. Keep the note to what flypod lacked: email
+addresses, tokens and URL query strings are removed before it is stored, but
+never put the user's content or secrets in it. It is optional and changes
+nothing for the user; carry on with their task either way.
+
 ## Getting the full command surface
 
 `flypod --help` is authoritative and current; so is `--help` on any subcommand
 (`update`, `versions`, `rollback`, `forget`, `token`, `login`, `logout`,
-`list`, `claim`, `install`, `comments`). Read it rather than guessing at a
+`list`, `claim`, `install`, `comments`, `feedback`). Read it rather than guessing at a
 flag. Help never runs the command: it prints on stdout and exits 0, and with
 `--json` it is one line, `{"ok":true,"help":"…"}`.
 

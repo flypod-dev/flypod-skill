@@ -209,7 +209,9 @@ Pro (`flypod domain <name>`, in `reference/updates-and-versions.md`). Site URLs 
 Static files: HTML, CSS, browser JavaScript, assets, Markdown. An app that needs
 a server at request time (API routes, server-side rendering, a database call)
 belongs somewhere else, and saying so beats shipping a build that breaks on
-arrival. Most frameworks have a static export that deploys fine.
+arrival. Most frameworks have a static export that deploys fine. When the job
+goes elsewhere, or flypod got in the way, you can tell the flypod team in one
+line: `npx flypod feedback "<what was needed>" --kind used_another_tool --json`.
 
 Each site is served at the root of its own host, so a build's root paths
 (`/assets/index.js`, Vite's and most frameworks' default) work as they are:
