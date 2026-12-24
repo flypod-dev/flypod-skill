@@ -111,8 +111,9 @@ Check the `warnings` array in the `--json` output before you report success.
 Each warning has a `code` and a `fix_recipe` naming the change to make.
 
 - `missing-index`: nothing is served at `/`. Name the entry file `index.html`.
-- `not-spa`: the page ships scripts but also has visible body content, so
-  client-side routing fallback stays off and deep links will 404 on refresh.
+- `not-spa`: the page ships scripts and visible body content, so it is served
+  as a page: a path with no file of its own is a 404, not index.html. A plain
+  page needs no change; only an app with client-side routes does.
 - `new-site-in-linked-folder`: `flypod --new` made a separate site from a
   folder that already had one. Both are live; do not redo it. This folder now
   updates the new site; to ship to the earlier URL, run the
