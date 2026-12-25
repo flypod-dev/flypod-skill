@@ -201,8 +201,8 @@ Claiming a site does not move it: the URL you were given is the URL you keep.
 A site id is 16 hex characters and flypod picks it; there are no chosen
 subdomain names. A site can also answer on the person's own domain with flypod
 Pro (`flypod domain <name>`, in `reference/updates-and-versions.md`). Site URLs handed out before
-2026-09-14 used `<site_id>.flypod.dev`; those redirect to the same id on
-`flypod.page` until 2026-12-13.
+2026-09-14 used `<site_id>.flypod.dev`; those old addresses stopped answering
+on 2026-12-13, and the same site id still answers on `flypod.page`.
 
 ## What flypod serves
 
