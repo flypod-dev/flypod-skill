@@ -69,7 +69,11 @@ signed in to, flypod retries as that account by itself. When the user kept the
 site and this machine is not signed in, the failure carries
 `verification_uri_complete` and `user_code`: show the user that link, and once
 they have approved it run the same command again. Do not run `flypod login` as
-well. Plain `flypod` in a
+well. The same link comes with `unauthorized` from `flypod versions`, `pull` or
+`rollback` for a site this machine holds nothing for (made on another machine):
+if the user keeps that site on their account, the link is the way in. `flypod
+list` signed out (`not_signed_in`) carries it too, and `local_sites`: the sites
+this machine deployed, each with the `folder` where plain `flypod` updates it. Plain `flypod` in a
 folder that already has a site is an update, so it fails the same ways; its
 `fix` then also names `flypod --new`, for when a separate site is what the
 user wants.
