@@ -90,9 +90,9 @@ is the normal path rather than a fallback. To install once: `npm install -g flyp
   Check where they lead with the user before following the fix. When an update
   would take files off the live site this way it stops with `invalid_upload`
   and lists them in `paths`.
-- a `secret-file-uploaded` entry in `warnings`: a `!` line in
-  `.flypodignore` published a file that usually holds secrets. Tell the user
-  at once.
+- a `secret-file-uploaded` entry in `warnings`: the site now serves a file
+  that usually holds secrets. The CLI uploads one only when a `!` line in
+  `.flypodignore` puts it back. Tell the user at once.
 
 The receipt carries no credentials otherwise; the CLI has saved what it needs,
 keyed by the folder you deployed from. `--json --verbose` adds tokens, file

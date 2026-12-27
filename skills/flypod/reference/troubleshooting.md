@@ -133,6 +133,9 @@ Each warning has a `code` and a `fix_recipe` naming the change to make.
   days, and updates do not extend it. The deploy worked; do not redo it. Tell
   the person the date the link stops working, and that `flypod login` (free)
   keeps it: run `flypod login --json` and hand them the URL if they want it.
+- `secret-file-uploaded`: a file that usually holds secrets (`.env`, an
+  agent's MCP settings) is on the site. Tell the user at once. If it is not
+  meant to be there, deploy again without it and have every key in it replaced.
 
 `healed` lists what flypod fixed on your behalf. `spa-fallback` there means it
 recognised a single-page app, so unknown paths serve `index.html` and
