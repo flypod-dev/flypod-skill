@@ -90,7 +90,7 @@ is the normal path rather than a fallback. To install once: `npm install -g flyp
   Check where they lead with the user before following the fix. When an update
   would take files off the live site this way it stops with `invalid_upload`
   and lists them in `paths`.
-- a `secret-file-uploaded` entry in `warnings`: the site now serves a file
+- a `secret-file-uploaded` entry in `warnings`: the site now has a file
   that usually holds secrets. The CLI uploads one only when a `!` line in
   `.flypodignore` puts it back. Tell the user at once.
 
@@ -188,6 +188,14 @@ something that was removed on purpose. With it on, `--json` carries a
 `history_url` to give the user (two versions side by side), and
 `flypod versions --json` a `url` for each version. A version that is not live is
 deleted seven days after it was deployed, so the timeline shows about a week.
+
+### Key files answer 404
+
+A site never serves `.env`, `.mcp.json`, `.htpasswd`, Terraform state and the
+other names a deploy leaves out, even when an upload carried one. The owner can
+switch that: `flypod keyfiles` shows the setting, `flypod keyfiles on` serves
+them, `flypod keyfiles off` stops. Run `on` only when the user says the file is
+meant to be public: anyone with the link can then read it.
 
 ## Where sites live
 
