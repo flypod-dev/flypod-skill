@@ -80,7 +80,8 @@ user wants.
 
 Rarer ones: `unknown_command` (a verb that does not exist: `flypod verisons`
 fails this way with `"fix": "flypod versions"` instead of deploying a folder
-called `verisons`; or a `flypod comments` verb that does not exist),
+called `verisons`; so do `whoami`, `status` and `delete`, whose `fix`
+says what to do instead; or a `flypod comments` verb that does not exist),
 `no_such_version` (nothing to roll back to), `would_overwrite` (`flypod pull`
 found files on disk that differ from the site's; nothing was written, `paths`
 lists them, `--force` replaces them; exit 1), `no_token` (`flypod token` on a
