@@ -114,17 +114,30 @@ update it or move to Pro.
 ## Was it opened?
 
 When the user asks whether anyone looked at a site, the answer is in
-`views_7d` (browser page views over the last 7 days, crawlers and link
-previews left out) and `view_days_7d` (how many of those days had one): on
-`flypod update --json`, `flypod versions --json` and each site of
-`flypod list --json`. A site nobody opened has neither field, never a 0:
-say it has not been opened yet, not that it failed. Visitors are not
-identified, so there is no "who".
+`views_7d` (page views over the last 7 UTC days: browsers opening one of
+its pages or files) and `view_days_7d` (how many of those days had one): on
+`flypod update --json` (the count before that update), `flypod versions
+--json` and each site of `flypod list --json`. `views_since` (epoch ms)
+is there when the count covers less than 7 days (a new site; counting began
+on 1 Jan 2027). Visitors are not identified, so there is no "who".
 
-A temporary site in its last 3 days that was opened on at least 2 of them
-also carries `still_opened`, a sentence such as "Still being opened: on 3
-of the last 3 days. It stops working on 7 Jan 2027." Tell the user, beside how
-to keep it (`flypod login`, free).
+- **0** means no page views were counted. Say "no page views counted in the
+  last 7 days", never "nobody opened it": people on a VPN or a cloud desktop,
+  and Safari before 16.4, are not counted.
+- **`views_unavailable: true`** (no numbers) means the count could not be
+  read just now. Say so; do not say it was not opened.
+- **Not counted:** link previews, bots, opens from cloud networks (mail
+  scanners, hosted browsers), and the owner's opens made from their account
+  page. **Counted:** every other open, the owner's own included, and yours:
+  a browser you drive (Playwright, Claude in Chrome, a preview pane) is a
+  page view. To check a page, fetch it with `curl` or `fetch`, which is
+  not counted, and never tell the user a client opened it because the number
+  went up after you looked.
+
+A temporary site in its last 3 days that had page views on at least 2 of them
+also carries `still_opened`, a sentence such as "Still being opened: page
+views on 3 of the last 3 days (UTC). It stops working on 7 Jan 2027." Tell the
+user, beside how to keep it (`flypod login`, free).
 
 When the user wants to hear the moment someone opens the link, `flypod
 notify on` (flypod Pro) emails the owner the first time the site is opened
