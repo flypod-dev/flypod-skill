@@ -126,6 +126,13 @@ also carries `still_opened`, a sentence such as "Still being opened: on 3
 of the last 3 days. It stops working on 7 Jan 2027." Tell the user, beside how
 to keep it (`flypod login`, free).
 
+When the user wants to hear the moment someone opens the link, `flypod
+notify on` (flypod Pro) emails the owner the first time the site is opened
+after each deploy, at most once a day; `flypod notify off` stops it. The
+email says when and how many views, never who. Use it when asked, not as a
+suggestion after a deploy. Without Pro it fails with `pro_required`: say
+the view counts above are on every plan, then give the `upgrade_url`.
+
 Because login claims them all at once and not just the last one, the honest
 advice is "deploy now, log in whenever you want to keep these." Raise it when
 the user will still want the site next week, and let it go otherwise. `flypod
