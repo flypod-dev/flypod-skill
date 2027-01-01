@@ -47,24 +47,45 @@ authorizes updates, rollbacks, and claims, and it cannot be rotated.
 
 ## Changing one file without the rest
 
+A plain update replaces the **whole** site with the folder: every file not in
+it stops being served. The receipt names what went (`files_removed`,
+`removed_paths`), and when more than half of the site goes it warns
+`most_files_dropped`. If that was not meant, `flypod rollback` undoes it.
+
 To change a few files of a site whose folder is not here (another machine, a
 chat, a site an agent made elsewhere), do not pull the whole site first. Send
-only what changed and keep every other file of the live version:
+only what changed and keep every other file of the live version (flypod
+0.43.0 or later; with an older server it fails `server_too_old` and changes
+nothing):
 
 ```sh
 flypod update --site <site_id> --only index.html --json    # in a folder that has index.html
-flypod update --only index.html,css/site.css --json        # several: repeat --only or use commas
+flypod update --only index.html,css/site.css --json        # several: commas or repeat --only
+flypod update --only blog --json                           # mirror a folder: deleted files go too
 flypod update --remove old.html --json                     # take a file off; --only not needed
+flypod pull --list --json                                  # the paths the live site has
 ```
 
-The receipt says `"base": "live"`, `files_changed`, `files_removed` and
-`files_kept` (in a terminal: `1 file changed · 47 kept · same link`). Check
-`files_kept`: every file you did not name stays live, which is the point, and
-also the one way this goes wrong, so a page meant to go needs `--remove`.
-Without `--only` or `--remove` the folder is the whole version, as always.
-A `--only` path that is not in the folder fails as `usage`; a `--remove`
-path the live site does not have fails as `invalid_upload` and changes
-nothing. Over HTTP it is `POST /sites/:id/deploys?base=live&remove=<path>`.
+The receipt says `"base": "live"`, `base_version_id`, `files_added`,
+`files_changed`, `files_removed`, `removed_paths` and `files_kept` (in a
+terminal: `1 file changed · 47 kept · same link`). Check `files_kept`:
+every file you did not name stays live, which is the point, and also the one
+way this goes wrong, so a page meant to go needs `--remove`. `"action":
+"unchanged"` means nothing differed and no version was made. Warnings to act
+on: `linked_file_missing` (a page you sent links to a file neither sent nor
+live; its `paths` name it, add it with `--only`), `markdown_pages_dropped`
+(an index.html sent to a Markdown site replaced the rendered pages).
+
+Refusals change nothing. Branch on `code` and, for `invalid_upload`, on
+`refusal`: `not_in_live` (a `--remove` path the live site does not have:
+`paths`, and `did_you_mean` with the closest ones it has; `fix` is the
+command), `sent_and_removed` (the same path in both), `merge_too_big`
+(send the whole folder instead). A `--only` path not in the folder, a glob,
+or `--only a.html b.html` (use a comma) fails as `usage`. `live_changed`
+(exit 4): another update kept landing first; run the same command again.
+Sending the same update twice is safe: a repeat within 10 minutes answers
+`"replayed": true` and publishes nothing. Over HTTP it is
+`POST /sites/:id/deploys/merge?remove=<path>`.
 
 ## Getting a site's files back
 

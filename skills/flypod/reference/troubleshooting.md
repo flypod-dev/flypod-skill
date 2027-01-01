@@ -20,8 +20,9 @@ failure prints one line on stdout and nothing on stderr:
 Branch on `code` (stable), never on `error` (prose). `fix` is the literal next
 step when there is one; `status` is the HTTP status when a server answered. Codes you will meet: `no_build_dir`, `no_files`,
 `no_site`, `not_signed_in`, `unauthorized`, `token_rejected`, `site_gone`,
-`invalid_upload`, `too_large`, `blocked`, `challenge_required`,
-`rate_limited`, `quota_exceeded`, `pro_required`, `domain_taken`, `server_error`, `network`, `unknown_flag`, `usage`.
+`invalid_upload` (`refusal` says which check), `too_large`, `blocked`, `challenge_required`,
+`rate_limited`, `quota_exceeded`, `pro_required`, `domain_taken`, `server_error`, `network`, `unknown_flag`, `usage`,
+and for `--only`/`--remove`: `live_changed` (exit 4), `server_too_old`.
 
 `pro_required` means the feature (`--password`, `flypod domain`, `flypod notify on`) needs flypod Pro:
 show the human `upgrade_url`, run `flypod upgrade --wait --json` until it says
@@ -36,6 +37,8 @@ Do not retry it; tell the human the `limit` and the date, and the
 
 `flypod update` has already retried a `server_error` or `network` failure once
 before reporting it, so do not loop on it: wait a minute before one more try.
+Repeating an update is safe: within 10 minutes the server recognizes it and
+answers `"replayed": true` without applying it twice.
 When flypod itself answered, the JSON carries a `request_id` to quote.
 
 `usage` includes a value flag given no value (`--site needs a value`) and a

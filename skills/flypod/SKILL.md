@@ -23,7 +23,8 @@ the link is unlisted (search engines are told not to index it) and expires after
    **Every later deploy** from the same folder updates that site: plain
    `flypod` again (or `flypod update`, the explicit spelling) ships a new
    version to the URL the user already has, and the receipt says
-   `"action": "updated"` (see "Shipping a change"). `flypod --new` makes a
+   `"action": "updated"` (`"unchanged"` when nothing differed; see
+   "Shipping a change"). `flypod --new` makes a
    separate site; run it only when the user asks for one.
 
 3. Read `url` from the JSON and give it to the user.
@@ -61,7 +62,8 @@ is the normal path rather than a fallback. To install once: `npm install -g flyp
 ```
 
 - `action`: `"created"` on a folder's first deploy, `"updated"` when the
-  folder already had a site and this run added a version to it.
+  folder already had a site and this run added a version to it, `"unchanged"`
+  when nothing in the folder differed from the live version (no version made).
 - `url`: the live site. Give it to the user. Read it from the JSON rather than
   assembling it: every site is served at `https://<site_id>.flypod.page`, on a
   different domain from the API and docs (`flypod.dev`).
