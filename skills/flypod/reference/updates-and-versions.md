@@ -10,9 +10,17 @@ the `next` block in that receipt already has the exact commands.
 flypod update                 # ship this folder as a new version
 flypod update ./dist          # same, with an explicit path
 flypod versions               # every version, newest first, live one marked
-flypod rollback               # put the previous version back
-flypod rollback <version>     # roll back to a version id, or a prefix of one
+flypod rollback <version>     # undo an update: its previous_version_id (or a prefix)
+flypod rollback               # the version made just before the live one
 ```
+
+Every update's JSON has `previous_version_id`, the version it replaced, and
+`next.rollback` is the command that undoes it. Use that one. A bare
+`flypod rollback` takes the version *made* before the live one, which after
+another rollback is not the one that was live. A rollback always restores a whole
+version. To bring back one file:
+`flypod pull <site_id> ../flypod-earlier --version <version>`, then
+`cd ../flypod-earlier && flypod update --only index.html`.
 
 ## How flypod knows which site
 
@@ -54,7 +62,8 @@ authorizes updates, rollbacks, and claims, and it cannot be rotated.
 A plain update replaces the **whole** site with the folder: every file not in
 it stops being served. The receipt names what went (`files_removed`,
 `removed_paths`), and when more than half of the site goes it warns
-`most_files_dropped`. If that was not meant, `flypod rollback` undoes it.
+`most_files_dropped`. If that was not meant, run the `flypod rollback <version>`
+it names.
 
 To change a few files of a site whose folder is not here (another machine, a
 chat, a site an agent made elsewhere), do not pull the whole site first. Send
@@ -82,9 +91,10 @@ live; its `paths` name it, add it with `--only`), `linked_file_removed`
 included, e.g. `--only assets` after a rebuild dropped the old script the
 live index.html loads: `pages` and `paths` say which; send the pages too,
 edit a page that still links there (after `--remove` of a page, sending
-it unchanged changes nothing), or `flypod rollback`). Links are read from
+it unchanged changes nothing), or undo with the `flypod rollback <version>`
+it names). Links are read from the first 2 MB of
 pages, stylesheets and Markdown: `src`/`href` quoted or not,
-`srcset`, `url()` in styles, `@import`, Markdown links and images;
+`srcset` and `imagesrcset`, `url()` in styles, `@import`, Markdown links, images and `[id]: url`;
 not markup a script builds, `url()` in page text, or Markdown code. `markdown_pages_dropped` (an index.html sent to a
 Markdown site replaced the rendered pages). `"remerged": true`: another
 version went live while the update was on its way, and the files were laid
@@ -93,7 +103,8 @@ over that one (`base_version_id`).
 Refusals change nothing. Branch on `code` and, for `invalid_upload`, on
 `refusal`: `not_in_live` (a `--remove` path the live site does not have:
 `paths`, and `did_you_mean` with the closest ones it has; `fix` is the
-command), `sent_and_removed` (the same path in both), `merge_too_big`
+command), `sent_and_removed` (the same path in both), `empty` (every file
+removed; a site needs one), `merge_too_big`
 (send the whole folder instead). A `--only` path not in the folder, a glob,
 the whole folder (`--only .`, `--remove ./`), or `--only a.html b.html`
 (use a comma) fails as `usage`. `live_changed`
@@ -136,7 +147,7 @@ is a no-op: same hash, same version, no new entry in the history. A redundant
 ## How long versions last
 
 The live version stays as long as the site does. Any other version is deleted
-seven days after it was deployed, so `flypod rollback` can reach back about a
+seven days after it was made, even one that was live until just now, so `flypod rollback` can reach back about a
 week; a site also keeps at most 5 versions. On flypod Pro a site keeps 24, and
 for 30 days. `flypod
 versions` shows what is still there. Versions share their files, so an update
@@ -225,5 +236,5 @@ npm run build && npx flypod ./dist --json   # first deploy, note the url
 # … edit, rebuild …
 npm run build && npx flypod update --json   # same url, new content
 npx flypod versions --json                  # confirm what's live
-npx flypod rollback                         # undo a bad ship
+npx flypod rollback <version>               # undo: previous_version_id of the update
 ```

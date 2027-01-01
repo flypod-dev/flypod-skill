@@ -67,7 +67,7 @@ session made cannot be changed from here without its owner's sign-in, so publish
 `expired` (the temporary site ran out: run `flypod` for a new one, then
 `flypod login --json` to keep it), `gone` (the site no longer exists: run `flypod`), or
 `other_folder` (a folder above or below this one is linked: the `fix` gives the
-`--site <id>` command). `unauthorized` on a version verb says what to do with the
+`--site <id>` command, or for `update` the same command from that folder). `unauthorized` on a version verb says what to do with the
 credential this machine holds; when the site was kept by the account you are
 signed in to, flypod retries as that account by itself. When the user kept the
 site and this machine is not signed in, the failure carries
@@ -86,7 +86,7 @@ Rarer ones: `unknown_command` (a verb that does not exist: `flypod verisons`
 fails this way with `"fix": "flypod versions"` instead of deploying a folder
 called `verisons`; so do `whoami`, `status` and `delete`, whose `fix`
 says what to do instead; or a `flypod comments` verb that does not exist),
-`no_such_version` (nothing to roll back to), `would_overwrite` (`flypod pull`
+`no_such_version` (no version matches, or none is older than the live one), `would_overwrite` (`flypod pull`
 found files on disk that differ from the site's; nothing was written, `paths`
 lists them, `--force` replaces them; exit 1), `no_token` (`flypod token` on a
 site this machine holds no manage token for), `already_claimed`, `not_found`,
