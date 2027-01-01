@@ -81,9 +81,11 @@ live; its `paths` name it, add it with `--only`), `linked_file_removed`
 (a file of the new version still links to a file this update removed, a page
 included, e.g. `--only assets` after a rebuild dropped the old script the
 live index.html loads: `pages` and `paths` say which; send the pages too,
-edit a page that still links there, or `flypod rollback`). Links are read
-from pages, stylesheets and Markdown: `src`/`href` quoted or not,
-`srcset`, `url()`, `@import`, Markdown links and images. `markdown_pages_dropped` (an index.html sent to a
+edit a page that still links there (after `--remove` of a page, sending
+it unchanged changes nothing), or `flypod rollback`). Links are read from
+pages, stylesheets and Markdown: `src`/`href` quoted or not,
+`srcset`, `url()` in styles, `@import`, Markdown links and images;
+not markup a script builds, `url()` in page text, or Markdown code. `markdown_pages_dropped` (an index.html sent to a
 Markdown site replaced the rendered pages). `"remerged": true`: another
 version went live while the update was on its way, and the files were laid
 over that one (`base_version_id`).
@@ -100,7 +102,8 @@ Sending the same update twice is safe: a repeat within 10 minutes publishes
 nothing and answers `"replayed": true` (the receipt says `Already live`).
 `replayed: true` means nothing was published by this run: every other field,
 `action` and the counts included, describes the earlier identical send, and
-`first_sent_at` says when it was made. A repeat of `--password` prints
+`first_sent_at` says when it was made (`first_sent_age_ms`: how long ago,
+by the server's clock). A repeat of `--password` prints
 the password again. Over HTTP it is
 `POST /sites/:id/deploys/merge?remove=<path>`.
 
