@@ -143,10 +143,16 @@ user, beside how to keep it (`flypod login`, free).
 
 When the user wants to hear the moment someone opens the link, `flypod
 notify on` (flypod Pro) emails the owner the first time the site is opened
-after each deploy, at most once a day; `flypod notify off` stops it. The
-email says when and how many views, never who. Use it when asked, not as a
-suggestion after a deploy. Without Pro it fails with `pro_required`: say
-the view counts above are on every plan, then give the `upgrade_url`.
+after each deploy or rollback, at most 3 a day; `flypod notify off` stops
+it. The email says when, never who. Tell the user where it goes (`email_to`)
+and the `say` sentence. After turning it on, do not open the site in a
+browser to check it: that is an open, and the email goes on you. Check with
+`curl`. Later, `flypod notify --json` gives `open_notice_say` and
+`first_open` (`email`: `sent`, or why not, such as `daily_cap`);
+`open_notice_paused` means the plan ended and nothing is sent. Use it when
+asked, not as a suggestion after a deploy. Without Pro it fails with
+`pro_required`: say the view counts above are on every plan, then give the
+`upgrade_url`.
 
 Because login claims them all at once and not just the last one, the honest
 advice is "deploy now, log in whenever you want to keep these." Raise it when
