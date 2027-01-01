@@ -34,6 +34,10 @@ flypod rollback  --site <site_id> <version_id>
 flypod forget    [--site <site_id>]   # drop the folder→site memory
 ```
 
+`flypod ./dist --site <site_id>` is read as `flypod update --site <site_id> ./dist`
+(same checks, same credentials), and its JSON says so in `ran_as`. With
+`--new` or `--comments` it is refused instead: those belong to a new site.
+
 Sites you own authorize with your login. A **temporary** site acted on from a
 machine that does not remember it authorizes with its manage token:
 
