@@ -45,6 +45,27 @@ flypod update --site <site_id> --token <manage_token> ./dist
 remembers: the one case that needs the plaintext. Treat it like a password: it
 authorizes updates, rollbacks, and claims, and it cannot be rotated.
 
+## Changing one file without the rest
+
+To change a few files of a site whose folder is not here (another machine, a
+chat, a site an agent made elsewhere), do not pull the whole site first. Send
+only what changed and keep every other file of the live version:
+
+```sh
+flypod update --site <site_id> --only index.html --json    # in a folder that has index.html
+flypod update --only index.html,css/site.css --json        # several: repeat --only or use commas
+flypod update --remove old.html --json                     # take a file off; --only not needed
+```
+
+The receipt says `"base": "live"`, `files_changed`, `files_removed` and
+`files_kept` (in a terminal: `1 file changed · 47 kept · same link`). Check
+`files_kept`: every file you did not name stays live, which is the point, and
+also the one way this goes wrong, so a page meant to go needs `--remove`.
+Without `--only` or `--remove` the folder is the whole version, as always.
+A `--only` path that is not in the folder fails as `usage`; a `--remove`
+path the live site does not have fails as `invalid_upload` and changes
+nothing. Over HTTP it is `POST /sites/:id/deploys?base=live&remove=<path>`.
+
 ## Getting a site's files back
 
 The folder a site was deployed from is gone, or the user wants to edit a site
