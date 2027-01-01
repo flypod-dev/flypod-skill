@@ -111,6 +111,21 @@ over. Pro and Studio keep sites for as long as the plan is active. In
 removed, or `null` on Pro and Studio. To keep a free site past that date,
 update it or move to Pro.
 
+## Was it opened?
+
+When the user asks whether anyone looked at a site, the answer is in
+`views_7d` (browser page views over the last 7 days, crawlers and link
+previews left out) and `view_days_7d` (how many of those days had one): on
+`flypod update --json`, `flypod versions --json` and each site of
+`flypod list --json`. A site nobody opened has neither field, never a 0:
+say it has not been opened yet, not that it failed. Visitors are not
+identified, so there is no "who".
+
+A temporary site in its last 3 days that was opened on at least 2 of them
+also carries `still_opened`, a sentence such as "Still being opened: on 3
+of the last 3 days. It stops working on 7 Jan 2027." Tell the user, beside how
+to keep it (`flypod login`, free).
+
 Because login claims them all at once and not just the last one, the honest
 advice is "deploy now, log in whenever you want to keep these." Raise it when
 the user will still want the site next week, and let it go otherwise. `flypod
