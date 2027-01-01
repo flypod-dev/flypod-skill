@@ -103,8 +103,8 @@ over that one (`base_version_id`).
 
 Refusals change nothing. Branch on `code` and, for `invalid_upload`, on
 `refusal`: `not_in_live` (a `--remove` path the live site does not have:
-`paths`, and `did_you_mean` with the closest ones it has; `fix` is the
-command), `sent_and_removed` (the same path in both), `empty` (every file
+`paths`, and `did_you_mean` with the closest ones it has, for a typo: never
+remove one of those without checking, a repeated removal gets them too), `sent_and_removed` (the same path in both), `empty` (every file
 removed; a site needs one), `merge_too_big`
 (send the whole folder instead), `still_home` (`index.html`, when the one page
 left has the same content: `/` shows it either way). A `--only` path not in the folder, a glob,
