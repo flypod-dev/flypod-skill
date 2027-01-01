@@ -126,15 +126,17 @@ is there when the count covers less than 7 days (a new site; counting began
 on 1 Jan 2027). Visitors are not identified, so there is no "who".
 
 - **0** means no page views were counted. Say "no page views counted in the
-  last 7 days", never "nobody opened it": people on a VPN or a cloud desktop,
-  and Safari before 16.4, are not counted.
+  last 7 days", never "nobody opened it": people on some VPNs, cloud desktops
+  and company networks, and Safari before 16.4, are not counted.
 - **`views_unavailable: true`** (no numbers) means the count could not be
   read just now. Say so; do not say it was not opened.
-- **Not counted:** link previews, bots, opens from cloud networks (mail
-  scanners, hosted browsers), and the owner's opens made from their account
-  page. **Counted:** every other open, the owner's own included, and yours:
-  a browser you drive (Playwright, Claude in Chrome, a preview pane) is a
-  page view. To check a page, fetch it with `curl` or `fetch`, which is
+- **Not counted:** link previews, bots, opens from or through cloud servers
+  (mail scanners, hosted browsers; some VPNs, cloud desktops and company
+  networks), and everything opened in a browser where the owner has opened
+  the site from their account page (that marks the browser for 400 days).
+  **Counted:** every other open, the owner's own from any other browser
+  included, and yours: a browser you drive (Playwright, Claude in Chrome, a
+  preview pane) is a page view. To check a page, fetch it with `curl` or `fetch`, which is
   not counted, and never tell the user a client opened it because the number
   went up after you looked.
 
@@ -150,8 +152,9 @@ it. The email says when, never who. Tell the user where it goes (`email_to`)
 and the `say` sentence. After turning it on, do not open the site in a
 browser to check it: that is an open, and the email goes on you. Check with
 `curl`. Later, `flypod notify --json` gives `open_notice_say` and
-`first_open` (`email`: `sent`, or why not, such as `daily_cap`);
-`open_notice_paused` means the plan ended and nothing is sent. Use it when
+`first_open` (`email`: `sent`, or why not, such as `daily_cap` or
+`email_limit`; `at` in epoch ms); `open_notice_paused` means the plan
+ended and nothing is sent. With the notice off there is no `first_open`. Use it when
 asked, not as a suggestion after a deploy. Without Pro it fails with
 `pro_required`: say the view counts above are on every plan, then give the
 `upgrade_url`.
