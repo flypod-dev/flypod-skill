@@ -242,7 +242,7 @@ versions public: do not turn it on for a site where an earlier version held
 something that was removed on purpose. With it on, `--json` carries a
 `history_url` to give the user (two versions side by side), and
 `flypod versions --json` a `url` for each version. A version that is not live is
-deleted seven days after it was deployed, so the timeline shows about a week.
+deleted seven days after another one replaced it, so the timeline shows about a week.
 
 ### Key files answer 404
 

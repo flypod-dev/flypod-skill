@@ -147,8 +147,8 @@ is a no-op: same hash, same version, no new entry in the history. A redundant
 ## How long versions last
 
 The live version stays as long as the site does. Any other version is deleted
-seven days after it was made, even one that was live until just now, so `flypod rollback` can reach back about a
-week; a site also keeps at most 5 versions. On flypod Pro a site keeps 24, and
+seven days after an update or a rollback replaced it, so either can be undone for
+a week however old the site is; a site also keeps at most 5 versions. On flypod Pro a site keeps 24, and
 for 30 days. `flypod
 versions` shows what is still there. Versions share their files, so an update
 stores, and on a big site sends, only what changed.
