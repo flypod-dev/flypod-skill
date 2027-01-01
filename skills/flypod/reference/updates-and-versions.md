@@ -96,7 +96,8 @@ it names). Links are read from the first 2 MB of
 pages, stylesheets and Markdown: `src`/`href` quoted or not,
 `srcset` and `imagesrcset`, `url()` in styles, `@import`, Markdown links, images and `[id]: url`;
 not markup a script builds, `url()` in page text, or Markdown code. `markdown_pages_dropped` (an index.html sent to a
-Markdown site replaced the rendered pages). `"remerged": true`: another
+Markdown site replaced the rendered pages). `home_page_source` is a note: index.html kept its content
+and stopped, or started, following the one page it equals. `"remerged": true`: another
 version went live while the update was on its way, and the files were laid
 over that one (`base_version_id`).
 
@@ -105,7 +106,8 @@ Refusals change nothing. Branch on `code` and, for `invalid_upload`, on
 `paths`, and `did_you_mean` with the closest ones it has; `fix` is the
 command), `sent_and_removed` (the same path in both), `empty` (every file
 removed; a site needs one), `merge_too_big`
-(send the whole folder instead). A `--only` path not in the folder, a glob,
+(send the whole folder instead), `still_home` (`index.html`, when the one page
+left has the same content: `/` shows it either way). A `--only` path not in the folder, a glob,
 the whole folder (`--only .`, `--remove ./`), or `--only a.html b.html`
 (use a comma) fails as `usage`. A comma in a
 file's own name is written `\,`, in single quotes: `--only 'x\,y.html'`. `live_changed`
