@@ -154,7 +154,14 @@ browser to check it: that is an open, and the email goes on you. Check with
 `curl`. Later, `flypod notify --json` gives `open_notice_say` and
 `first_open` (`email`: `sent`, or why not, such as `daily_cap` or
 `email_limit`; `at` in epoch ms); `open_notice_paused` means the plan
-ended and nothing is sent. With the notice off there is no `first_open`. Use it when
+ended and nothing is sent. With the notice off there is no `first_open`.
+`first_open.maybe_owner: true` means it came within 2 minutes of the deploy:
+it may have been the user or a link checker, so never report it as the
+client's open. `email_held` (`daily_cap` or `email_limit`) means a first
+open now is recorded but not emailed: do not promise an email.
+`previous_open` is an earlier deploy's first open that was never emailed:
+tell the user it was opened (the sentence is in `open_notice_say`). The
+update and rollback answers carry the same fields. Use it when
 asked, not as a suggestion after a deploy. Without Pro it fails with
 `pro_required`: say the view counts above are on every plan, then give the
 `upgrade_url`.
