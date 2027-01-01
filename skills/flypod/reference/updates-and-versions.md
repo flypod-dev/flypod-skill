@@ -107,7 +107,8 @@ command), `sent_and_removed` (the same path in both), `empty` (every file
 removed; a site needs one), `merge_too_big`
 (send the whole folder instead). A `--only` path not in the folder, a glob,
 the whole folder (`--only .`, `--remove ./`), or `--only a.html b.html`
-(use a comma) fails as `usage`. `live_changed`
+(use a comma) fails as `usage`. A comma in a
+file's own name is written `\,`, in single quotes: `--only 'x\,y.html'`. `live_changed`
 (exit 4): another update kept landing first; run the same command again.
 Sending the same update twice is safe: a repeat within 10 minutes publishes
 nothing and answers `"replayed": true` (the receipt says `Already live`).
