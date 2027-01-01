@@ -64,6 +64,8 @@ is the normal path rather than a fallback. To install once: `npm install -g flyp
 - `action`: `"created"` on a folder's first deploy, `"updated"` when the
   folder already had a site and this run added a version to it, `"unchanged"`
   when nothing in the folder differed from the live version (no version made).
+  With `"replayed": true`, this run published nothing: the same update was
+  sent in the last 10 minutes, and `action` describes that earlier send.
 - `url`: the live site. Give it to the user. Read it from the JSON rather than
   assembling it: every site is served at `https://<site_id>.flypod.page`, on a
   different domain from the API and docs (`flypod.dev`).

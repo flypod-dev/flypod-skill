@@ -73,18 +73,28 @@ every file you did not name stays live, which is the point, and also the one
 way this goes wrong, so a page meant to go needs `--remove`. `"action":
 "unchanged"` means nothing differed and no version was made. Warnings to act
 on: `linked_file_missing` (a page you sent links to a file neither sent nor
-live; its `paths` name it, add it with `--only`), `markdown_pages_dropped`
-(an index.html sent to a Markdown site replaced the rendered pages).
+live; its `paths` name it, add it with `--only`), `linked_file_removed`
+(a page of the new version still links to a file this update removed, e.g.
+`--only assets` after a rebuild dropped the old script the live index.html
+loads: `pages` and `paths` say which; send the pages too, or
+`flypod rollback`), `markdown_pages_dropped` (an index.html sent to a
+Markdown site replaced the rendered pages). `"remerged": true`: another
+version went live while the update was on its way, and the files were laid
+over that one (`base_version_id`).
 
 Refusals change nothing. Branch on `code` and, for `invalid_upload`, on
 `refusal`: `not_in_live` (a `--remove` path the live site does not have:
 `paths`, and `did_you_mean` with the closest ones it has; `fix` is the
 command), `sent_and_removed` (the same path in both), `merge_too_big`
 (send the whole folder instead). A `--only` path not in the folder, a glob,
-or `--only a.html b.html` (use a comma) fails as `usage`. `live_changed`
+the whole folder (`--only .`, `--remove ./`), or `--only a.html b.html`
+(use a comma) fails as `usage`. `live_changed`
 (exit 4): another update kept landing first; run the same command again.
-Sending the same update twice is safe: a repeat within 10 minutes answers
-`"replayed": true` and publishes nothing. Over HTTP it is
+Sending the same update twice is safe: a repeat within 10 minutes publishes
+nothing and answers `"replayed": true` (the receipt says `Already live`).
+`replayed: true` means nothing was published by this run: every other field,
+`action` and the counts included, describes the earlier identical send, and
+`first_sent_at` says when it was made. Over HTTP it is
 `POST /sites/:id/deploys/merge?remove=<path>`.
 
 ## Getting a site's files back

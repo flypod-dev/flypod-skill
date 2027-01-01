@@ -38,7 +38,8 @@ Do not retry it; tell the human the `limit` and the date, and the
 `flypod update` has already retried a `server_error` or `network` failure once
 before reporting it, so do not loop on it: wait a minute before one more try.
 Repeating an update is safe: within 10 minutes the server recognizes it and
-answers `"replayed": true` without applying it twice.
+answers `"replayed": true` without applying it twice (that run published
+nothing; the fields are the first run's).
 When flypod itself answered, the JSON carries a `request_id` to quote.
 
 `usage` includes a value flag given no value (`--site needs a value`) and a
