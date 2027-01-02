@@ -93,7 +93,10 @@ is the normal path rather than a fallback. To install once: `npm install -g flyp
   the files are links that lead outside the folder, so the site is incomplete.
   Check where they lead with the user before following the fix. When an update
   would take files off the live site this way it stops with `invalid_upload`
-  and lists them in `paths`.
+  and lists them in `paths`, and where every link leads in `links`.
+- a `deployed-through-a-link` entry in `warnings`: the folder you deployed
+  is a link, and what it leads to is now public. Tell the user where it led. When flypod refuses such a folder (`no_build_dir`), ask
+  the user before naming it.
 - a `secret-file-uploaded` entry in `warnings`: the site now has a file
   that usually holds secrets. The CLI uploads one only when a `!` line in
   `.flypodignore` puts it back. Tell the user at once.
