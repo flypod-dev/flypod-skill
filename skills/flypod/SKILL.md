@@ -117,54 +117,35 @@ update it or move to Pro.
 
 ## Was it opened?
 
-When the user asks whether anyone looked at a site, the answer is in
-`views_7d` (page views over the last 7 UTC days: browsers opening one of
-its pages or files) and `view_days_7d` (how many of those days had one): on
+flypod counts page views; it cannot tell who opened a site. When the user asks
+"has my client seen it?", say that, give the count, and suggest asking the
+client a question they have to answer ("which of the two headlines do you
+prefer?"): the reply is the only real sign. Never say that a client, or anyone
+in particular, did or did not open the site.
+
+The count is `views_7d` (page views over the last 7 UTC days: browsers
+opening one of its pages or files), with `view_days_7d` (how many of those
+days had one) and `views_last_day` (the last of them, epoch ms): on
 `flypod update --json` (the count before that update), `flypod versions
 --json` and each site of `flypod list --json`. `views_since` (epoch ms)
 is there when the count covers less than 7 days (a new site; counting began
-on 1 Jan 2027). Visitors are not identified, so there is no "who".
+on 1 Jan 2027).
 
-- **0** means no page views were counted. Say "no page views counted in the
-  last 7 days", never "nobody opened it": people on some VPNs, cloud desktops
-  and company networks, and Safari before 16.4, are not counted.
+- Some page views may be the user's own, and some visits can't be counted.
+  Pass both on with the number, as flypod's own sentence does: "3 page views
+  in the last 7 days, most recently today (UTC). Some may be yours, and some
+  visits can't be counted."
+- **0** means no page views were counted. It doesn't mean nobody looked.
 - **`views_unavailable: true`** (no numbers) means the count could not be
-  read just now. Say so; do not say it was not opened.
-- **Not counted:** link previews, bots, opens from or through cloud servers
-  (mail scanners, hosted browsers; some VPNs, cloud desktops and company
-  networks), and everything opened in a browser where the owner has opened
-  the site from their account page (that marks the browser for 400 days).
-  **Counted:** every other open, the owner's own from any other browser
-  included, and yours: a browser you drive (Playwright, Claude in Chrome, a
-  preview pane) is a page view. To check a page, fetch it with `curl` or `fetch`, which is
-  not counted, and never tell the user a client opened it because the number
-  went up after you looked.
+  read just now. Say that and no more.
+- **Your own look counts** if you use a browser (Playwright, Claude in Chrome,
+  a preview pane). To check a page, fetch it with `curl` or `fetch`, which
+  is not counted.
 
 A temporary site in its last 3 days that had page views on at least 2 of them
 also carries `still_opened`, a sentence such as "Still being opened: page
-views on 3 of the last 3 days (UTC). It stops working on 7 Jan 2027." Tell the
-user, beside how to keep it (`flypod login`, free).
-
-When the user wants to hear the moment someone opens the link, `flypod
-notify on` (flypod Pro) emails the owner the first time the site is opened
-after each deploy or rollback, at most 3 a day; `flypod notify off` stops
-it. The email says when, never who. Tell the user where it goes (`email_to`)
-and the `say` sentence. After turning it on, do not open the site in a
-browser to check it: that is an open, and the email goes on you. Check with
-`curl`. Later, `flypod notify --json` gives `open_notice_say` and
-`first_open` (`email`: `sent`, or why not, such as `daily_cap` or
-`email_limit`; `at` in epoch ms); `open_notice_paused` means the plan
-ended and nothing is sent. With the notice off there is no `first_open`.
-`first_open.maybe_owner: true` means it came within 2 minutes of the deploy:
-it may have been the user or a link checker, so never report it as the
-client's open. `email_held` (`daily_cap` or `email_limit`) means a first
-open now is recorded but not emailed: do not promise an email.
-`previous_open` is an earlier deploy's first open that was never emailed:
-tell the user it was opened (the sentence is in `open_notice_say`). The
-update and rollback answers carry the same fields. Use it when
-asked, not as a suggestion after a deploy. Without Pro it fails with
-`pro_required`: say the view counts above are on every plan, then give the
-`upgrade_url`.
+views on 3 of the last 3 days (UTC). Some may be yours. It stops working on 7
+Jan 2027." Tell the user, beside how to keep it (`flypod login`, free).
 
 Because login claims them all at once and not just the last one, the honest
 advice is "deploy now, log in whenever you want to keep these." Raise it when

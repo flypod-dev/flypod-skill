@@ -24,7 +24,7 @@ step when there is one; `status` is the HTTP status when a server answered. Code
 `rate_limited`, `quota_exceeded`, `pro_required`, `domain_taken`, `server_error`, `network`, `unknown_flag`, `usage`,
 and for `--only`/`--remove`: `live_changed` (exit 4), `server_too_old`.
 
-`pro_required` means the feature (`--password`, `flypod domain`, `flypod notify on`) needs flypod Pro:
+`pro_required` means the feature (`--password`, `flypod domain`) needs flypod Pro:
 show the human `upgrade_url`, run `flypod upgrade --wait --json` until it says
 the plan is on, then run the same command again. Not signed in: `flypod login` first.
 `domain_taken`: the domain is connected to another flypod account. `fix` names the DNS
