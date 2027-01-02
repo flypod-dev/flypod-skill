@@ -129,7 +129,8 @@ days had one) and `views_last_day` (the last of them, epoch ms): on
 `flypod update --json` (the count before that update), `flypod versions
 --json` and each site of `flypod list --json`. `views_since` (epoch ms)
 is there when the count covers less than 7 days (a new site; counting began
-on 1 Jan 2027).
+on 1 Jan 2027). A self-hosted server starts counting when it is updated to
+0.43.0: for a week after that, `views_since` can be missing or too early.
 
 - Some page views may be the user's own, and some visits can't be counted.
   Pass both on with the number, as flypod's own sentence does: "3 page views
