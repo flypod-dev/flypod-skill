@@ -64,8 +64,9 @@ a built folder bigger than that goes through this CLI.
 machine that has never deployed, such as a cloud agent's fresh VM, the site an earlier
 session made cannot be changed from here without its owner's sign-in, so publish now with
 `flypod` and give your person the new link),
-`expired` (the temporary site ran out: run `flypod` for a new one, then
-`flypod login --json` to keep it), `gone` (the site no longer exists: run `flypod`), or
+`expired` (the temporary site ran out: for 7 days after that,
+`flypod login --json` on this machine brings it back at the same address, and the
+`fix` says until when; otherwise run `flypod` for a new one), `gone` (the site no longer exists: run `flypod`), or
 `other_folder` (a folder above or below this one is linked: the `fix` gives the
 `--site <id>` command, or for `update` the same command from that folder). `unauthorized` on a version verb says what to do with the
 credential this machine holds; when the site was kept by the account you are
